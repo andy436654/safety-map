@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Карта безопасности - Бомбоубежища и Аптеки (Яндекс.Карты)</title>
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Яндекс.Карты API с вашим ключом -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=cad96f7b-a9f9-485c-b70e-ae4a6fe43de1&lang=ru_RU" type="text/javascript"></script>
+    
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка приложения -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-shield-alt"></i> Карта безопасности</h1>
+                <p class="subtitle">Бомбоубежища и аптеки на карте | Яндекс.Карты</p>
+            </div>
+        </header>
+
+        <!-- Панель управления -->
+        <div class="control-panel">
+            <div class="location-info">
+                <div class="location-display">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="location-text">Определяем ваше местоположение...</span>
+                </div>
+                <div class="coordinates">
+                    <span id="coordinates">Координаты: -</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-type="all">
+                        <i class="fas fa-layer-group"></i> <span>Все объекты</span>
+                    </button>
+                    <button class="filter-btn" data-type="shelter">
+                        <i class="fas fa-hard-hat"></i> <span>Бомбоубежища</span>
+                    </button>
+                    <button class="filter-btn" data-type="pharmacy">
+                        <i class="fas fa-clinic-medical"></i> <span>Аптеки</span>
+                    </button>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="locate-btn" class="action-btn">
+                        <i class="fas fa-crosshairs"></i> <span>Мое местоположение</span>
+                    </button>
+                    <button id="refresh-btn" class="action-btn">
+                        <i class="fas fa-sync-alt"></i> <span>Обновить</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Контейнер для карты -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <div class="stats">
+                    <div class="stat-item">
+                        <i class="fas fa-hard-hat stat-icon shelter"></i>
+                        <span class="stat-count" id="shelter-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clinic-medical stat-icon pharmacy"></i>
+                        <span class="stat-count" id="pharmacy-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Список ближайших объектов -->
+        <div class="locations-list">
+            <h2><i class="fas fa-list"></i> Ближайшие объекты</h2>
+            <div class="list-container">
+                <div id="locations-container">
+                    <div class="placeholder">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Загружаем данные...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <p>Приложение для безопасности граждан. Данные из Яндекс.Карт и локальной базы</p>
+            <p class="disclaimer">⚠️ Внимание: В экстренной ситуации следуйте официальным указаниям</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-exclamation-triangle"></i> Внимание</h3>
+            <p id="error-message"></p>
+            <button id="close-modal" class="modal-btn">Понятно</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
